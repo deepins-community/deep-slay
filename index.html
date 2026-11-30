@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEEP SLAY — Фандомное голосование 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --fire: #ff3d00;
+    --fire-light: #ff6b35;
+    --gold: #ffb300;
+    --pink: #ff2d78;
+    --purple: #b537f2;
+    --dark-1: #05050a;
+    --dark-2: #0d0d1a;
+    --dark-3: #15152a;
+    --glass: rgba(255, 255, 255, 0.04);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --text: #ffffff;
+    --text-dim: rgba(255, 255, 255, 0.6);
+    --text-muted: rgba(255, 255, 255, 0.4);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--dark-1);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background:
+      radial-gradient(ellipse at 15% 20%, rgba(255, 45, 120, 0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 85% 30%, rgba(181, 55, 242, 0.12) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 80%, rgba(255, 61, 0, 0.1) 0%, transparent 50%);
+    z-index: 0;
+    pointer-events: none;
+    animation: bgPulse 10s ease-in-out infinite;
+  }
+
+  @keyframes bgPulse {
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.05); }
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 50px 50px;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .particles {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    animation: floatUp linear infinite;
+    opacity: 0;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) scale(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+  }
+
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(5, 5, 10, 0.7);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 18px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .nav-logo {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 900;
+    font-size: 22px;
+    background: linear-gradient(135deg, #fff 0%, var(--fire-light) 50%, var(--pink) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: transform 0.3s;
+  }
+
+  .nav-logo:hover { transform: scale(1.03); }
+
+  .nav-logo span {
+    font-weight: 400;
+    font-size: 11px;
+    margin-left: 10px;
+    opacity: 0.6;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  .nav-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    color: #fff;
+    padding: 10px 22px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  .nav-btn:hover {
+    background: rgba(255, 61, 0, 0.2);
+    border-color: var(--fire);
+    box-shadow: 0 0 25px rgba(255, 61, 0, 0.3);
+    transform: translateY(-2px);
+  }
+
+  .page {
+    display: none;
+    position: relative;
+    z-index: 2;
+    animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .page.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero {
+    position: relative;
+    padding: 50px 30px 80px;
+    text-align: center;
+  }
+
+  .hero-image-wrapper {
+    max-width: 1200px;
+    margin: 0 auto 60px;
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow:
+      0 30px 80px rgba(255, 45, 120, 0.25),
+      0 0 0 1px rgba(255, 255, 255, 0.05);
+  }
+
+  .hero-image-wrapper::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 40%, rgba(5,5,10,0.9) 100%);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .hero-image-wrapper::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,45,120,0.15), rgba(181,55,242,0.15));
+    z-index: 1;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+  }
+
+  .hero-image {
+    width: 100%;
+    height: 550px;
+    object-fit: cover;
+    display: block;
+    background: linear-gradient(135deg, #1a0a00, #3d1500, #1a0a00);
+  }
+
+  .hero-badge {
+    position: absolute;
+    top: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 10px 24px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    z-index: 2;
+    text-transform: uppercase;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 8px; height: 8px;
+    background: var(--fire);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--fire);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.3); }
+  }
+
+  .hero h1 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(56px, 10vw, 120px);
+    font-weight: 900;
+    line-height: 0.95;
+    margin-bottom: 25px;
+    background: linear-gradient(135deg, #fff 0%, var(--gold) 40%, var(--fire) 70%, var(--pink) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 40px rgba(255, 61, 0, 0.4));
+    letter-spacing: -2px;
+  }
+
+  .hero-subtitle {
+    font-size: clamp(15px, 1.8vw, 19px);
+    color: var(--text-dim);
+    max-width: 700px;
+    margin: 0 auto 20px;
+    line-height: 1.7;
+    font-weight: 400;
+  }
+
+  .hero-subtitle b {
+    color: #fff;
+    font-weight: 700;
+  }
+
+  .hero-tagline {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 12px;
+    color: var(--fire-light);
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin-bottom: 50px;
+    font-weight: 600;
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    flex-wrap: wrap;
+    margin-top: 50px;
+  }
+
+  .hero-stat {
+    text-align: center;
+    padding: 20px 30px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    min-width: 140px;
+    transition: all 0.3s;
+  }
+
+  .hero-stat:hover {
+    border-color: rgba(255, 61, 0, 0.3);
+    transform: translateY(-5px);
+  }
+
+  .hero-stat-num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 38px;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--gold), var(--fire));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .hero-stat-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+  }
+
+  .section-title {
+    text-align: center;
+    padding: 60px 30px 30px;
+  }
+
+  .section-title .label {
+    display: inline-block;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: var(--fire-light);
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    padding: 6px 16px;
+    background: rgba(255, 61, 0, 0.1);
+    border: 1px solid rgba(255, 61, 0, 0.2);
+    border-radius: 20px;
+  }
+
+  .section-title h2 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 900;
+    background: linear-gradient(135deg, #fff, var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+    letter-spacing: -1px;
+  }
+
+  .section-title p {
+    color: var(--text-dim);
+    font-size: 16px;
+  }
+
+  .nominations {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px 30px 100px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .nom-card {
+    position: relative;
+    background: linear-gradient(145deg, var(--glass), rgba(255,255,255,0.02));
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 32px 28px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    overflow: hidden;
+    text-align: left;
+    backdrop-filter: blur(10px);
+  }
+
+  .nom-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, rgba(255,45,120,0.15), rgba(181,55,242,0.1));
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .nom-card:hover::before { opacity: 1; }
+
+  .nom-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(255, 61, 0, 0.4);
+    box-shadow:
+      0 25px 50px rgba(0, 0, 0, 0.5),
+      0 0 40px rgba(255, 61, 0, 0.2);
+  }
+
+  .nom-icon-wrap {
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+    background: linear-gradient(135deg, rgba(255,61,0,0.2), rgba(181,55,242,0.2));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    transition: all 0.4s;
+  }
+
+  .nom-card:hover .nom-icon-wrap {
+    transform: scale(1.1) rotate(-5deg);
+    box-shadow: 0 12px 30px rgba(255, 61, 0, 0.4);
+  }
+
+  .nom-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 1;
+    letter-spacing: 0.5px;
+  }
+
+  .nom-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    position: relative;
+    z-index: 1;
+    line-height: 1.5;
+  }
+
+  .nom-arrow {
+    position: absolute;
+    top: 32px;
+    right: 28px;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: var(--text-dim);
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all 0.3s;
+  }
+
+  .nom-card:hover .nom-arrow {
+    opacity: 1;
+    transform: translateX(0);
+    background: var(--fire);
+    color: #fff;
+    border-color: var(--fire);
+  }
+
+  .nom-page-header {
+    text-align: center;
+    padding: 70px 30px 40px;
+    position: relative;
+  }
+
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    color: #fff;
+    padding: 12px 26px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 35px;
+    transition: all 0.3s;
+    backdrop-filter: blur(10px);
+  }
+
+  .back-btn:hover {
+    background: rgba(255, 61, 0, 0.15);
+    border-color: var(--fire);
+    box-shadow: 0 0 30px rgba(255, 61, 0, 0.3);
+    transform: translateX(-5px);
+  }
+
+  .nom-page-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(40px, 7vw, 72px);
+    font-weight: 900;
+    background: linear-gradient(135deg, #fff, var(--gold), var(--fire), var(--pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 30px rgba(255, 61, 0, 0.3));
+    margin-bottom: 15px;
+    letter-spacing: -1px;
+  }
+
+  .nom-page-sub {
+    color: var(--text-dim);
+    font-size: 16px;
+    font-weight: 400;
+  }
+
+  .candidates {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 30px 30px 100px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 24px;
+  }
+
+  .candidate {
+    background: linear-gradient(145deg, var(--glass), rgba(255,255,255,0.02));
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    position: relative;
+    backdrop-filter: blur(10px);
+  }
+
+  .candidate:hover {
+    transform: translateY(-10px);
+    border-color: rgba(255, 61, 0, 0.4);
+    box-shadow:
+      0 30px 60px rgba(0, 0, 0, 0.5),
+      0 0 40px rgba(255, 61, 0, 0.2);
+  }
+
+  .candidate:active {
+    transform: translateY(-5px) scale(0.98);
+  }
+
+  .candidate-img-wrapper {
+    position: relative;
+    width: 100%;
+    height: 260px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #2a1500, #1a0a00);
+  }
+
+  .candidate-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .candidate:hover .candidate-img {
+    transform: scale(1.1);
+  }
+
+  .candidate-img-wrapper::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 60%;
+    background: linear-gradient(transparent, var(--dark-2));
+    pointer-events: none;
+  }
+
+  .candidate-rank {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    width: 40px; height: 40px;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 900;
+    font-size: 14px;
+    z-index: 2;
+    color: var(--gold);
+  }
+
+  .candidate-info {
+    padding: 20px 22px 24px;
+    text-align: center;
+  }
+
+  .candidate-name {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .candidate-subs {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 61, 0, 0.1);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    color: var(--fire-light);
+    font-weight: 600;
+    border: 1px solid rgba(255, 61, 0, 0.2);
+    letter-spacing: 0.5px;
+  }
+
+  .candidate-subs::before {
+    content: '●';
+    font-size: 8px;
+    color: var(--fire);
+  }
+
+  /* Эффект вспышки при клике */
+  .click-flash {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 0; height: 0;
+    background: radial-gradient(circle, rgba(255,61,0,0.6), transparent);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 10;
+    animation: flash 0.6s ease-out forwards;
+  }
+
+  @keyframes flash {
+    0% { width: 0; height: 0; opacity: 1; }
+    100% { width: 400px; height: 400px; opacity: 0; }
+  }
+
+  footer {
+    position: relative;
+    z-index: 2;
+    background: var(--dark-2);
+    border-top: 1px solid var(--glass-border);
+    padding: 40px 30px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+
+  footer .ft-logo {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 900;
+    font-size: 22px;
+    background: linear-gradient(135deg, var(--gold), var(--fire), var(--pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+    letter-spacing: 2px;
+  }
+
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: var(--dark-1); }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(var(--fire), var(--pink));
+    border-radius: 10px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(var(--fire-light), var(--purple));
+  }
+
+  @media (max-width: 768px) {
+    .hero-image { height: 320px; }
+    .hero-stats { gap: 20px; }
+    .hero-stat { min-width: 110px; padding: 15px 20px; }
+    .hero-stat-num { font-size: 28px; }
+    .nominations { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 15px; padding: 20px 20px 80px; }
+    .candidates { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 15px; padding: 20px 20px 80px; }
+    .candidate-img-wrapper { height: 200px; }
+    nav { padding: 14px 20px; }
+    .nav-logo { font-size: 18px; }
+    .nav-logo span { display: none; }
+  }
+
+  @media (max-width: 480px) {
+    .candidates { grid-template-columns: repeat(2, 1fr); }
+    .candidate-name { font-size: 13px; }
+    .nom-card { padding: 24px 20px; }
+    .hero { padding: 30px 20px 60px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PARTICLES BACKGROUND -->
+<div class="particles" id="particles"></div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">DEEP SLAY <span>2026</span></div>
+  <button class="nav-btn" onclick="showPage('home')">
+    <span>◈</span> Главная
+  </button>
+</nav>
+
+<!-- ==================== HOME PAGE ==================== -->
+<div class="page active" id="page-home">
+
+  <section class="hero">
+    <div class="hero-image-wrapper">
+      <div class="hero-badge">Фандомное голосование</div>
+
+      <img class="hero-image" src="photo_5445308797032275804_y.jpg" alt="DEEP SLAY Banner">
+    </div>
+
+    <h1>DEEP SLAY</h1>
+    <p class="hero-subtitle">Ежегодное фандомное голосование сообщества стримера <b>deepins</b>. Выбирай лучших из лучших в каждой номинации!</p>
+    <div class="hero-tagline">⚡ Голосуй · Побеждай · Слей ⚡</div>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">14</div>
+        <div class="hero-stat-label">Номинаций</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">12</div>
+        <div class="hero-stat-label">Кандидатов</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">∞</div>
+        <div class="hero-stat-label">Хайпа</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-title">
+    <div class="label">Категории</div>
+    <h2>Выбери номинацию</h2>
+    <p>Нажми на карточку, чтобы увидеть кандидатов</p>
+  </div>
+
+  <div class="nominations" id="nominations-grid"></div>
+
+</div>
+
+<!-- ==================== NOMINATION PAGE ==================== -->
+<div class="page" id="page-nomination">
+
+  <div class="nom-page-header">
+    <button class="back-btn" onclick="showPage('home')">
+      <span>←</span> Назад к номинациям
+    </button>
+    <div class="nom-page-title" id="nom-title">Номинация</div>
+    <div class="nom-page-sub">Нажми на кандидата, чтобы проголосовать</div>
+  </div>
+
+  <div class="candidates" id="candidates-grid"></div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-logo">DEEP SLAY</div>
+  <div>© 2026 Фандом deepins · Все права защищены</div>
+  <div style="margin-top: 10px; font-size: 12px; opacity: 0.5;">Сделано с 🔥 для комьюнити</div>
+</footer>
+
+<script>
+
+  // ===== ДАННЫЕ =====
+  const nominations = [
+    { id: 'king',      icon: '👑', title: 'DEEP KING',         desc: 'Король сообщества deepins' },
+    { id: 'queen',     icon: '👸', title: 'DEEP QUEEN',        desc: 'Королева фандома' },
+    { id: 'editor',    icon: '🎬', title: 'ЭДИТОР ГОДА',       desc: 'Лучший монтажёр и создатель видео' },
+    { id: 'clipper',   icon: '✂️', title: 'НАРЕЗЧИК ГОДА',     desc: 'Мастер коротких клипов и хайлайтов' },
+    { id: 'zavoz',     icon: '📦', title: 'ЗАВОЗ ГОДА',        desc: 'Главный поставщик контента' },
+    { id: 'edit',      icon: '🎞️', title: 'ЭДИТ ГОДА',         desc: 'Самый крутой и вирусный эдит' },
+    { id: 'collab',    icon: '🤝', title: 'КОЛЛАБ ГОДА',       desc: 'Лучшее совместное видео' },
+    { id: 'mod',       icon: '🛡️', title: 'ЛУЧШИЙ МОДЕР',      desc: 'Страж чата и порядка' },
+    { id: 'svod',      icon: '📊', title: 'СВОДЧИК ГОДА',      desc: 'Мастер статистики и аналитики' },
+    { id: 'break',     icon: '🚀', title: 'ПРОРЫВ ГОДА',       desc: 'Самый яркий взлёт в этом году' },
+    { id: 'audience',  icon: '🎯', title: 'АУДИТОРИЯ ГОДА',    desc: 'Самая активная и преданная база' },
+    { id: 'rising',    icon: '⭐', title: 'ВОСХОДЯЩАЯ ЗВЕЗДА', desc: 'Новое имя, покорившее топы' },
+    { id: 'interact',  icon: '💬', title: 'ИНТЕРАКТИВЩИК',     desc: 'Король общения и активностей' },
+    { id: 'artist',    icon: '🎨', title: 'ХУДОЖНИК ГОДА',     desc: 'Талант кистей, пикселей и артов' }
+  ];
+
+  const candidates = [
+  { name: 'r1ven',     subs: '4 139',    photo: 'photo_5330400361526795118_c (1).jpg', sound: 'spasibo-khorosho-melstroi.mp3' },
+  { name: 'dephud',    subs: '8 603',    photo: 'photo_5407040823108508484_w.jpg',      sound: 'spasibo-khorosho-melstroi.mp3' },
+  { name: 'nati',      subs: '2 354',    photo: 'photo_5206365189236792549_c.jpg',      sound: 'spasibo-khorosho-melstroi.mp3' },
+  { name: 'sprite',    subs: '4 426',    photo: 'photo_5328046448865648466_c.jpg',      sound: 'spasibo-khorosho-melstroi.mp3' },
+  { name: 'frossoy',   subs: '5 425',    photo: 'photo_5404567158169215656_c.jpg',      sound: 'spasibo-khorosho-melstroi.mp3' },
+  { name: 'wasdnis',   subs: '5 500',    photo: 'photo_5219854096670598635_w.jpg',      sound: 'spasibo-khorosho-melstroi.mp3' },
+  { name: 'rinivolde', subs: '1 077',    photo: 'photo_5206557470627666830_c.jpg',      sound: 'spasibo-khorosho-melstroi.mp3' },
+  { name: 'ТЮРЯ',      subs: '31,8 тыс.', photo: 'photo_5797395711853793700_x.jpg',      sound: 'spasibo-khorosho-melstroi.mp3' },
+  { name: 'КОКА КОЛА', subs: '21,5 тыс.', photo: 'photo_5795389463910355236_x.jpg',      sound: 'spasibo-khorosho-melstroi.mp3' },
+  { name: 'ivizamef',  subs: '6 010',    photo: 'photo_5797794181739647428_m.jpg',      sound: 'spasibo-khorosho-melstroi.mp3' },
+  { name: 'НЭРЛИ',     subs: '10,8 тыс.', photo: 'photo_5456143010950226044_c.jpg',      sound: 'spasibo-khorosho-melstroi.mp3' },
+  { name: 'soriixo',   subs: '6 675',    photo: 'photo_5797387787639132391_x.jpg',      sound: 'spasibo-khorosho-melstroi.mp3' }
+];
+
+  // ===== РЕНДЕР НОМИНАЦИЙ =====
+  const nomGrid = document.getElementById('nominations-grid');
+  nominations.forEach((n, i) => {
+    const card = document.createElement('div');
+    card.className = 'nom-card';
+    card.style.animationDelay = (i * 0.05) + 's';
+    card.innerHTML = `
+      <div class="nom-icon-wrap">${n.icon}</div>
+      <div class="nom-title">${n.title}</div>
+      <div class="nom-desc">${n.desc}</div>
+      <div class="nom-arrow">→</div>
+    `;
+    card.onclick = () => openNomination(n);
+    nomGrid.appendChild(card);
+  });
+
+  // ===== ОТКРЫТИЕ НОМИНАЦИИ =====
+  function openNomination(nom) {
+    document.getElementById('nom-title').textContent = nom.title;
+    const grid = document.getElementById('candidates-grid');
+    grid.innerHTML = '';
+
+    candidates.forEach((c, i) => {
+      const card = document.createElement('div');
+      card.className = 'candidate';
+      card.style.animationDelay = (i * 0.05) + 's';
+      card.innerHTML = `
+        <div class="candidate-img-wrapper">
+          <div class="candidate-rank">${String(i + 1).padStart(2, '0')}</div>
+          <img class="candidate-img" src="${c.photo}" alt="${c.name}">
+        </div>
+        <div class="candidate-info">
+          <div class="candidate-name">${c.name}</div>
+          <div class="candidate-subs">${c.subs} подп.</div>
+        </div>
+      `;
+
+     // ===== ЗВУК + ВСПЫШКА ПРИ КЛИКЕ НА НОМИНАНТА =====
+  card.addEventListener('click', function(e) {
+    // Воспроизводим ЗВУК КОНКРЕТНОГО НОМИНАНТА
+    const candidateAudio = new Audio(c.sound);
+    candidateAudio.volume = 0.6;
+    candidateAudio.play().catch(() => {});
+
+        // Создаём эффект вспышки
+        const flash = document.createElement('div');
+        flash.className = 'click-flash';
+        this.appendChild(flash);
+
+        // Удаляем вспышку после анимации
+        setTimeout(() => flash.remove(), 600);
+
+        // Показываем уведомление о голосе
+        showVoteNotification(c.name);
+      });
+
+      grid.appendChild(card);
+    });
+
+    showPage('nomination');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ===== УВЕДОМЛЕНИЕ О ГОЛОСЕ =====
+  function showVoteNotification(name) {
+    // Удаляем старое уведомление если есть
+    const old = document.querySelector('.vote-notification');
+    if (old) old.remove();
+
+    const notif = document.createElement('div');
+    notif.className = 'vote-notification';
+    notif.innerHTML = `✅ Голос за <b>${name}</b> принят!`;
+    document.body.appendChild(notif);
+
+    setTimeout(() => {
+      notif.style.opacity = '0';
+      notif.style.transform = 'translateY(-30px)';
+      setTimeout(() => notif.remove(), 400);
+    }, 1500);
+  }
+
+  // ===== ПЕРЕКЛЮЧЕНИЕ СТРАНИЦ =====
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    if (id === 'home') window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ===== ЧАСТИЦЫ НА ФОНЕ =====
+  const particlesContainer = document.getElementById('particles');
+  const colors = ['#ff3d00', '#ff2d78', '#b537f2', '#ffb300'];
+  for (let i = 0; i < 35; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDuration = (8 + Math.random() * 14) + 's';
+    p.style.animationDelay = (Math.random() * 10) + 's';
+    const size = 2 + Math.random() * 4;
+    p.style.width = p.style.height = size + 'px';
+    p.style.background = colors[Math.floor(Math.random() * colors.length)];
+    p.style.boxShadow = `0 0 ${size * 2}px ${p.style.background}`;
+    particlesContainer.appendChild(p);
+  }
+</script>
+
+<!-- Стили для уведомления о голосе -->
+<style>
+  .vote-notification {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 61, 0, 0.95);
+    backdrop-filter: blur(20px);
+    color: #fff;
+    padding: 16px 32px;
+    border-radius: 30px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    z-index: 9999;
+    box-shadow: 0 10px 40px rgba(255, 61, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    letter-spacing: 0.5px;
+  }
+
+  .vote-notification b {
+    color: #fff;
+    text-shadow: 0 0 10px rgba(255,255,255,0.5);
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translate(-50%, 30px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+  }
+</style>
+
+</body>
+</html>
